@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bedtime App Design System - Calming colors for peaceful sleep preparation */
+
+@layer base {
+  :root {
+    /* Light mode - Soft daytime colors */
+    --background: 220 20% 97%;
+    --foreground: 230 15% 15%;
+
+    --card: 220 25% 98%;
+    --card-foreground: 230 15% 15%;
+
+    --popover: 220 25% 98%;
+    --popover-foreground: 230 15% 15%;
+
+    /* Calming purple-blue primary */
+    --primary: 250 35% 45%;
+    --primary-foreground: 220 25% 98%;
+
+    /* Soft lavender secondary */
+    --secondary: 260 25% 92%;
+    --secondary-foreground: 250 35% 25%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 230 10% 45%;
+
+    /* Gentle gold accent */
+    --accent: 40 60% 75%;
+    --accent-foreground: 230 15% 15%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 220 25% 98%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 250 35% 65%;
+
+    --radius: 1rem;
+
+    /* Bedtime-specific colors */
+    --twilight-start: 250 35% 45%;
+    --twilight-mid: 280 40% 55%;
+    --twilight-end: 320 45% 65%;
+    --sunrise-start: 30 80% 70%;
+    --sunrise-end: 45 90% 80%;
+    --calm-blue: 210 40% 70%;
+    --soft-purple: 270 30% 75%;
+    --peaceful-gray: 220 10% 85%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode - Deep, sleep-friendly colors */
+    --background: 235 25% 8%;
+    --foreground: 220 20% 95%;
+
+    --card: 235 20% 12%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 235 20% 12%;
+    --popover-foreground: 220 20% 95%;
+
+    /* Soft glowing primary for night mode */
+    --primary: 270 40% 75%;
+    --primary-foreground: 235 25% 8%;
+
+    /* Deep purple secondary */
+    --secondary: 250 25% 20%;
+    --secondary-foreground: 270 40% 85%;
+
+    --muted: 235 15% 15%;
+    --muted-foreground: 220 15% 65%;
+
+    /* Warm gold accent for gentle highlights */
+    --accent: 45 70% 70%;
+    --accent-foreground: 235 25% 8%;
+
+    --destructive: 0 60% 55%;
+    --destructive-foreground: 220 20% 95%;
+
+    --border: 235 15% 18%;
+    --input: 235 15% 18%;
+    --ring: 270 40% 75%;
+
+    /* Dark mode bedtime colors */
+    --twilight-start: 270 40% 25%;
+    --twilight-mid: 280 45% 35%;
+    --twilight-end: 290 50% 45%;
+    --sunrise-start: 35 70% 50%;
+    --sunrise-end: 50 80% 60%;
+    --calm-blue: 220 35% 40%;
+    --soft-purple: 270 35% 45%;
+    --peaceful-gray: 220 10% 25%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Custom gradients and animations for the bedtime app */
+@layer base {
+  :root {
+    /* Calming gradients */
+    --gradient-twilight: linear-gradient(135deg, hsl(var(--twilight-start)), hsl(var(--twilight-mid)), hsl(var(--twilight-end)));
+    --gradient-sunrise: linear-gradient(45deg, hsl(var(--sunrise-start)), hsl(var(--sunrise-end)));
+    --gradient-peaceful: linear-gradient(180deg, hsl(var(--calm-blue)), hsl(var(--soft-purple)));
+    
+    /* Breathing animation timing */
+    --breathe-duration: 4s;
+    
+    /* Smooth transitions */
+    --transition-calm: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-gentle: all 0.3s ease-in-out;
+  }
+
+  /* Breathing animation keyframes */
+  @keyframes breathe {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* Animation utility classes */
+  .animate-breathe {
+    animation: breathe var(--breathe-duration) ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  /* Gradient utility classes */
+  .bg-gradient-twilight {
+    background: var(--gradient-twilight);
+  }
+
+  .bg-gradient-sunrise {
+    background: var(--gradient-sunrise);
+  }
+
+  .bg-gradient-peaceful {
+    background: var(--gradient-peaceful);
+  }
+
+  /* Custom scrollbar for dark mode */
+  .dark ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
